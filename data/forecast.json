@@ -1,19 +1,19 @@
 {
-  "lastUpdated": "2026-11-28T17:11:31.666Z",
-  "nextUpdate": "2026-11-28T20:11:31.666Z",
+  "lastUpdated": "2026-12-01T03:43:29.381Z",
+  "nextUpdate": "2026-12-01T06:43:29.381Z",
   "intervalHours": 3,
   "analyst": "AURUM Autonomous 3-Hour Macro Bullion Desk",
   "updateMethod": "Core >= 8/10 Drivers (XAU/USD 9.5, US10Y 8.5, USD/INR 8.0, DXY 8.0) + MJDTA Technicals",
-  "asOfDate": "2026-11-28",
+  "asOfDate": "2026-11-30",
   "marketBenchmark": {
     "retailer": "Active Retail Benchmark",
-    "rate22kPerGram": 11720,
-    "rate22kSovereign": 93760,
-    "rate24k10g": 127850,
-    "rate24k1g": 12785,
+    "rate22kPerGram": 11645,
+    "rate22kSovereign": 93160,
+    "rate24k10g": 127040,
+    "rate24k1g": 12704,
     "usdInr": 93.64,
-    "spotGoldUsd": 3601.5,
-    "landed22kWithDuty": 10834,
+    "spotGoldUsd": 3644.9,
+    "landed22kWithDuty": 10964,
     "macroBreakoutScore": 16,
     "macroIndicators": {
       "dxy": 103.63,
@@ -32,15 +32,15 @@
       "directionTitle": "NEAR-TERM CONSOLIDATION (STAGGER BUYS)",
       "directionIcon": "⚖️",
       "confidencePct": 84,
-      "expected22kRange": "₹11,666 - ₹11,783 / g",
-      "expected22kPerGramLow": 11666,
-      "expected22kPerGramHigh": 11783,
-      "expectedSovereignRange": "₹93,328 - ₹94,264 (8g)",
-      "expected24k10gRange": "₹1,27,270 - ₹1,28,540",
-      "priceChangeEst": "Projected move between -₹54 and +₹63 per gram",
+      "expected22kRange": "₹11,600 - ₹11,717 / g",
+      "expected22kPerGramLow": 11600,
+      "expected22kPerGramHigh": 11717,
+      "expectedSovereignRange": "₹92,800 - ₹93,736 (8g)",
+      "expected24k10gRange": "₹1,26,550 - ₹1,27,820",
+      "priceChangeEst": "Projected move between -₹45 and +₹72 per gram",
       "buyerStrategyAction": "BUY 50% NOW, 50% ON DIP",
-      "savingEstimateSovereign": "Potential dip saving up to ₹432 on 1 Sovereign (8g)",
-      "rationale": "Core >= 8/10 drivers (XAU/USD -6.45% vs 20-DMA, USD/INR -0.95%, DXY +1.42%, 10Y +13 bps) place Spot Gold at $3602/oz and USD/INR at ₹93.64 (duty-paid import parity ~₹10,834/g). MJDTA daily RSI(14) stands at 34.1 vs 20-DMA ₹12,293/g (as of 2026-11-28). Over the next 72 hours, retail rates are modeled within ₹11,666–₹11,783/g.",
+      "savingEstimateSovereign": "Potential dip saving up to ₹360 on 1 Sovereign (8g)",
+      "rationale": "Core >= 8/10 drivers (XAU/USD -4.68% vs 20-DMA, USD/INR -0.95%, DXY +1.42%, 10Y +13 bps) place Spot Gold at $3645/oz and USD/INR at ₹93.64 (duty-paid import parity ~₹10,964/g). MJDTA daily RSI(14) stands at 35 vs 20-DMA ₹12,223/g (as of 2026-11-30). Over the next 72 hours, retail rates are modeled within ₹11,600–₹11,717/g.",
       "shoppingTip": "Oversold/support dynamics limit deeper near-term downside; locking 22K rate-protection or partial coin tranches is favored."
     },
     "7d": {
@@ -50,15 +50,15 @@
       "directionTitle": "CONSOLIDATION CORRIDOR (STAGGERED ACCUMULATION)",
       "directionIcon": "⚖️",
       "confidencePct": 79,
-      "expected22kRange": "₹11,545 - ₹11,733 / g",
-      "expected22kPerGramLow": 11545,
-      "expected22kPerGramHigh": 11733,
-      "expectedSovereignRange": "₹92,360 - ₹93,864 (8g)",
-      "expected24k10gRange": "₹1,25,950 - ₹1,28,000",
-      "priceChangeEst": "Rangebound between -₹175 and +₹13 per gram",
+      "expected22kRange": "₹11,478 - ₹11,665 / g",
+      "expected22kPerGramLow": 11478,
+      "expected22kPerGramHigh": 11665,
+      "expectedSovereignRange": "₹91,824 - ₹93,320 (8g)",
+      "expected24k10gRange": "₹1,25,210 - ₹1,27,250",
+      "priceChangeEst": "Rangebound between -₹167 and +₹20 per gram",
       "buyerStrategyAction": "STAGGER PURCHASES (50% NOW, 50% ON DIP)",
       "savingEstimateSovereign": "Reduce timing risk with rupee-cost averaging",
-      "rationale": "Global XAU/USD ($3602/oz) and USD/INR (₹93.64) anchor Indian landed bullion parity while US 10Y yields (5.12%) and DXY (103.63) govern breakout velocity. Expected weekly corridor sits around ₹11,550–₹11,750/g.",
+      "rationale": "Global XAU/USD ($3645/oz) and USD/INR (₹93.64) anchor Indian landed bullion parity while US 10Y yields (5.12%) and DXY (103.63) govern breakout velocity. Expected weekly corridor sits around ₹11,500–₹11,650/g.",
       "shoppingTip": "Ask your jeweller about advance booking rate-protection plans so you lock today or lower if the rate dips before delivery."
     },
     "14d": {
@@ -68,16 +68,16 @@
       "directionTitle": "COMPETING MACRO FORCES (SELECTIVE ENTRY)",
       "directionIcon": "📈",
       "confidencePct": 82,
-      "expected22kRange": "₹11,509 - ₹11,765 / g",
-      "expected22kPerGramLow": 11509,
-      "expected22kPerGramHigh": 11765,
-      "expectedSovereignRange": "₹92,072 - ₹94,120 (8g)",
-      "expected24k10gRange": "₹1,25,550 - ₹1,28,350",
-      "priceChangeEst": "Projected move between -₹211 and +₹45 per gram",
+      "expected22kRange": "₹11,435 - ₹11,695 / g",
+      "expected22kPerGramLow": 11435,
+      "expected22kPerGramHigh": 11695,
+      "expectedSovereignRange": "₹91,480 - ₹93,560 (8g)",
+      "expected24k10gRange": "₹1,24,750 - ₹1,27,580",
+      "priceChangeEst": "Projected move between -₹210 and +₹50 per gram",
       "buyerStrategyAction": "ACCUMULATE TRANCHES ON WEAKNESS",
-      "savingEstimateSovereign": "Upside range up to +₹360 per Sovereign",
+      "savingEstimateSovereign": "Upside range up to +₹400 per Sovereign",
       "rationale": "With US 10Y Treasury yields at 5.12% (real 2.78%) and DXY at 103.63, any softening in yields/USD or Rupee depreciation above ₹93.64 transmits directly into higher domestic showroom quotes.",
-      "shoppingTip": "If wedding jewellery is needed over the next two weeks, lock orders during intraday dips before any push toward ₹12,000/g."
+      "shoppingTip": "If wedding jewellery is needed over the next two weeks, lock orders during intraday dips before any push toward ₹11,900/g."
     },
     "30d": {
       "days": 30,
@@ -86,19 +86,47 @@
       "directionTitle": "STRUCTURAL SUPPORT INTACT (ACCUMULATE ON PULLBACKS)",
       "directionIcon": "🚀",
       "confidencePct": 86,
-      "expected22kRange": "₹11,464 - ₹11,897 / g",
-      "expected22kPerGramLow": 11464,
-      "expected22kPerGramHigh": 11897,
-      "expectedSovereignRange": "₹91,712 - ₹95,176 (8g)",
-      "expected24k10gRange": "₹1,25,060 - ₹1,29,790",
-      "priceChangeEst": "Projected 30-day shift between -₹256 and +₹177 per gram",
+      "expected22kRange": "₹11,391 - ₹11,825 / g",
+      "expected22kPerGramLow": 11391,
+      "expected22kPerGramHigh": 11825,
+      "expectedSovereignRange": "₹91,128 - ₹94,600 (8g)",
+      "expected24k10gRange": "₹1,24,270 - ₹1,29,000",
+      "priceChangeEst": "Projected 30-day shift between -₹254 and +₹180 per gram",
       "buyerStrategyAction": "LONG-TERM BUY BIAS ACTIVE",
-      "savingEstimateSovereign": "Potential appreciation up to +₹1,416 per Sovereign",
-      "rationale": "The Core >= 8/10 Macro Matrix (Score: 16/100) synthesizes XAU/USD trend ($3602/oz), US 10Y yields (5.12%), USD/INR (₹93.64), and DXY (103.63). Pullbacks toward ₹11,600/g offer favorable medium-term risk/reward.",
+      "savingEstimateSovereign": "Potential appreciation up to +₹1,440 per Sovereign",
+      "rationale": "The Core >= 8/10 Macro Matrix (Score: 16/100) synthesizes XAU/USD trend ($3645/oz), US 10Y yields (5.12%), USD/INR (₹93.64), and DXY (103.63). Pullbacks toward ₹11,500/g offer favorable medium-term risk/reward.",
       "shoppingTip": "For long-term coin/bar investors, systematic accumulation on multi-day pullbacks beats chasing green spikes."
     }
   },
   "history": [
+    {
+      "timestamp": "2026-12-01T03:43:29.381Z",
+      "grtRate22k": 11645,
+      "score": 16,
+      "macroSnapshot": {
+        "dxy": 103.63,
+        "crude": 84.93,
+        "realYield": 2.78,
+        "vix": 22.91
+      },
+      "call3d": "₹11,600 - ₹11,717",
+      "call7d": "₹11,478 - ₹11,665",
+      "status": "VERIFIED_ACTIVE"
+    },
+    {
+      "timestamp": "2026-12-01T03:14:13.099Z",
+      "grtRate22k": 11645,
+      "score": 16,
+      "macroSnapshot": {
+        "dxy": 103.63,
+        "crude": 84.93,
+        "realYield": 2.78,
+        "vix": 22.91
+      },
+      "call3d": "₹11,593 - ₹11,709",
+      "call7d": "₹11,473 - ₹11,659",
+      "status": "VERIFIED_ACTIVE"
+    },
     {
       "timestamp": "2026-11-28T17:11:31.666Z",
       "grtRate22k": 11720,
@@ -339,34 +367,6 @@
     },
     {
       "timestamp": "2026-11-25T03:07:11.998Z",
-      "grtRate22k": 11715,
-      "score": 20,
-      "macroSnapshot": {
-        "dxy": 103.63,
-        "crude": 84.93,
-        "realYield": 2.78,
-        "vix": 22.91
-      },
-      "call3d": "₹11,667 - ₹11,784",
-      "call7d": "₹11,550 - ₹11,737",
-      "status": "VERIFIED_ACTIVE"
-    },
-    {
-      "timestamp": "2026-11-25T02:52:12.061Z",
-      "grtRate22k": 11715,
-      "score": 20,
-      "macroSnapshot": {
-        "dxy": 103.63,
-        "crude": 84.93,
-        "realYield": 2.78,
-        "vix": 22.91
-      },
-      "call3d": "₹11,667 - ₹11,784",
-      "call7d": "₹11,550 - ₹11,737",
-      "status": "VERIFIED_ACTIVE"
-    },
-    {
-      "timestamp": "2026-11-25T02:37:12.059Z",
       "grtRate22k": 11715,
       "score": 20,
       "macroSnapshot": {
