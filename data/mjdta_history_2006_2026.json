@@ -3,18 +3,18 @@
   "sourceUrl": "https://www.thejewellersassociation.org",
   "association": "MJDTA (Madras Jewellers & Diamond Traders’ Association)",
   "jurisdiction": "Chennai / Tamil Nadu (Official Benchmark for GRT Jewellers, Lalitha, NAC)",
-  "retrievedAt": "2026-12-02T06:52:23.696Z",
-  "timeframe": "2006-01-02 to 2026-12-02",
+  "retrievedAt": "2026-12-04T06:24:52.868Z",
+  "timeframe": "2006-01-02 to 2026-12-04",
   "metrics": {
-    "totalIntradayQuotes": 11639,
-    "totalTradingDays": 6444,
+    "totalIntradayQuotes": 11641,
+    "totalTradingDays": 6446,
     "startRate22k_1g": 711,
     "startDate": "2006-01-02",
-    "currentRate22k_1g": 11490,
-    "currentDate": "2026-12-02",
-    "overallMultiplier": 16.16,
-    "overallAppreciationPct": 1516.03,
-    "cagrPct": 14.23
+    "currentRate22k_1g": 11800,
+    "currentDate": "2026-12-04",
+    "overallMultiplier": 16.6,
+    "overallAppreciationPct": 1559.63,
+    "cagrPct": 14.37
   },
   "dailySeries": [
     {
@@ -102839,20 +102839,52 @@
       "sma200": 13723
     },
     {
-      "sno": 4,
-      "dateRaw": "02/12/2026 9:49 am",
+      "sno": 5,
+      "dateRaw": "02/12/2026 2:20 pm",
       "date": "2026-12-02",
-      "gold22k_1g": 11490,
-      "gold22k_8g": 91920,
-      "gold22k_10g": 114900,
-      "gold24k_1g": 12535,
+      "gold22k_1g": 11615,
+      "gold22k_8g": 92920,
+      "gold22k_10g": 116150,
+      "gold24k_1g": 12671,
       "silver_1g": 170,
       "silver_1kg": 0,
-      "change": -180,
-      "pctChange": -1.54,
-      "sma20": 12060,
-      "sma50": 12827,
-      "sma200": 13710
+      "change": -55,
+      "pctChange": -0.47,
+      "sma20": 12066,
+      "sma50": 12829,
+      "sma200": 13711
+    },
+    {
+      "sno": 7,
+      "dateRaw": "03/12/2026 5:10 pm",
+      "date": "2026-12-03",
+      "gold22k_1g": 11900,
+      "gold22k_8g": 95200,
+      "gold22k_10g": 119000,
+      "gold24k_1g": 12982,
+      "silver_1g": 180,
+      "silver_1kg": 0,
+      "change": 285,
+      "pctChange": 2.45,
+      "sma20": 12001,
+      "sma50": 12794,
+      "sma200": 13699
+    },
+    {
+      "sno": 8,
+      "dateRaw": "04/12/2026 9:35 am",
+      "date": "2026-12-04",
+      "gold22k_1g": 11800,
+      "gold22k_8g": 94400,
+      "gold22k_10g": 118000,
+      "gold24k_1g": 12873,
+      "silver_1g": 175,
+      "silver_1kg": 0,
+      "change": -100,
+      "pctChange": -0.84,
+      "sma20": 11940,
+      "sma50": 12756,
+      "sma200": 13687
     }
   ]
 }
