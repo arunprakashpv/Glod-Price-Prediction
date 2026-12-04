@@ -1,20 +1,20 @@
 {
-  "lastSyncedAt": "2026-12-01T03:43:20.283Z",
+  "lastSyncedAt": "2026-12-04T11:51:13.537Z",
   "successCount": 1,
   "market": {
-    "lastUpdated": "2026-12-01T03:43:20.283Z",
+    "lastUpdated": "2026-12-04T11:51:13.536Z",
     "source": "Yahoo Finance Live Global Macro Feed",
     "gold": {
-      "symbol": "GC=F",
+      "symbol": "XAU/USD",
       "name": "Gold Spot / US Dollar",
       "price": 3644.9,
       "change24h": -20.9,
       "changePercent24h": -0.57,
       "high24h": 3661.4,
       "low24h": 3613.1,
-      "sma20": 3823.9,
+      "sma20": 3984.81,
       "sma50": 4120.62,
-      "devSma20Pct": -4.68,
+      "devSma20Pct": -8.53,
       "weightScore": 9.5,
       "tier": "CORE_8_PLUS",
       "unit": "USD / oz",
@@ -94,17 +94,17 @@
     "vix": {
       "symbol": "^VIX",
       "name": "CBOE Volatility Index",
-      "price": 22.91,
-      "change24h": 3.61,
-      "changePercent24h": 18.7,
-      "high24h": 24.52,
-      "low24h": 19.84,
+      "price": 20.08,
+      "change24h": 1.62,
+      "changePercent24h": 8.78,
+      "high24h": 21.53,
+      "low24h": 20.08,
       "weightScore": 4.5,
       "tier": "SECONDARY",
       "unit": "Index Points",
       "correlation": 0.45,
       "safeHavenImpact": "Secondary safe-haven sentiment monitor (4.5/10 — excluded from >= 8/10 core predictive model)",
-      "signal": "CALM"
+      "signal": "BULLISH"
     }
   },
   "historical": [
