@@ -3,18 +3,18 @@
   "sourceUrl": "https://www.thejewellersassociation.org",
   "association": "MJDTA (Madras Jewellers & Diamond Traders’ Association)",
   "jurisdiction": "Chennai / Tamil Nadu (Official Benchmark for GRT Jewellers, Lalitha, NAC)",
-  "retrievedAt": "2026-12-06T13:15:41.746Z",
-  "timeframe": "2006-01-02 to 2026-12-05",
+  "retrievedAt": "2026-12-07T08:16:32.847Z",
+  "timeframe": "2006-01-02 to 2026-12-07",
   "metrics": {
-    "totalIntradayQuotes": 11642,
-    "totalTradingDays": 6447,
+    "totalIntradayQuotes": 11643,
+    "totalTradingDays": 6448,
     "startRate22k_1g": 711,
     "startDate": "2006-01-02",
-    "currentRate22k_1g": 12100,
-    "currentDate": "2026-12-05",
-    "overallMultiplier": 17.02,
-    "overallAppreciationPct": 1601.83,
-    "cagrPct": 14.51
+    "currentRate22k_1g": 11995,
+    "currentDate": "2026-12-07",
+    "overallMultiplier": 16.87,
+    "overallAppreciationPct": 1587.06,
+    "cagrPct": 14.46
   },
   "dailySeries": [
     {
@@ -102855,7 +102855,7 @@
       "sma200": 13711
     },
     {
-      "sno": 4,
+      "sno": 2,
       "dateRaw": "03/12/2026 5:10 pm",
       "date": "2026-12-03",
       "gold22k_1g": 11900,
@@ -102871,7 +102871,7 @@
       "sma200": 13699
     },
     {
-      "sno": 6,
+      "sno": 4,
       "dateRaw": "04/12/2026 4:13 pm",
       "date": "2026-12-04",
       "gold22k_1g": 11655,
@@ -102887,7 +102887,7 @@
       "sma200": 13686
     },
     {
-      "sno": 7,
+      "sno": 5,
       "dateRaw": "05/12/2026 9:48 am",
       "date": "2026-12-05",
       "gold22k_1g": 12100,
@@ -102901,6 +102901,22 @@
       "sma20": 11897,
       "sma50": 12721,
       "sma200": 13675
+    },
+    {
+      "sno": 6,
+      "dateRaw": "07/12/2026 9:39 am",
+      "date": "2026-12-07",
+      "gold22k_1g": 11995,
+      "gold22k_8g": 95960,
+      "gold22k_10g": 119950,
+      "gold24k_1g": 13085,
+      "silver_1g": 175,
+      "silver_1kg": 0,
+      "change": -105,
+      "pctChange": -0.87,
+      "sma20": 11862,
+      "sma50": 12685,
+      "sma200": 13664
     }
   ]
 }
