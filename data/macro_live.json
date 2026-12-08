@@ -1,8 +1,8 @@
 {
-  "lastSyncedAt": "2026-12-04T11:51:13.537Z",
-  "successCount": 1,
+  "lastSyncedAt": "2026-12-08T07:06:30.370Z",
+  "successCount": 2,
   "market": {
-    "lastUpdated": "2026-12-04T11:51:13.536Z",
+    "lastUpdated": "2026-12-08T07:06:30.370Z",
     "source": "Yahoo Finance Live Global Macro Feed",
     "gold": {
       "symbol": "XAU/USD",
@@ -25,14 +25,14 @@
     "usd_inr": {
       "symbol": "USD/INR",
       "name": "USD to Indian Rupee",
-      "price": 93.64,
-      "change24h": -0.6,
-      "changePercent24h": -0.64,
-      "high24h": 93.92,
-      "low24h": 93.61,
-      "sma20": 94.534,
+      "price": 92.51,
+      "change24h": -0.46,
+      "changePercent24h": -0.5,
+      "high24h": 92.72,
+      "low24h": 92.45,
+      "sma20": 93.084,
       "sma50": 95.29,
-      "devSma20Pct": -0.95,
+      "devSma20Pct": -0.62,
       "weightScore": 8,
       "tier": "CORE_8_PLUS",
       "unit": "INR per USD",
@@ -43,11 +43,11 @@
     "crude_oil": {
       "symbol": "CL=F (WTI)",
       "name": "Crude Oil WTI",
-      "price": 84.93,
-      "change24h": -0.79,
-      "changePercent24h": -0.92,
-      "high24h": 85.59,
-      "low24h": 84.73,
+      "price": 81.2,
+      "change24h": -0.39,
+      "changePercent24h": -0.48,
+      "high24h": 81.55,
+      "low24h": 80.8,
       "weightScore": 5.5,
       "tier": "SECONDARY",
       "unit": "USD / bbl",
@@ -104,7 +104,7 @@
       "unit": "Index Points",
       "correlation": 0.45,
       "safeHavenImpact": "Secondary safe-haven sentiment monitor (4.5/10 — excluded from >= 8/10 core predictive model)",
-      "signal": "BULLISH"
+      "signal": "CALM"
     }
   },
   "historical": [

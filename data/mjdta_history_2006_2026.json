@@ -3,17 +3,17 @@
   "sourceUrl": "https://www.thejewellersassociation.org",
   "association": "MJDTA (Madras Jewellers & Diamond Traders’ Association)",
   "jurisdiction": "Chennai / Tamil Nadu (Official Benchmark for GRT Jewellers, Lalitha, NAC)",
-  "retrievedAt": "2026-12-07T08:16:32.847Z",
-  "timeframe": "2006-01-02 to 2026-12-07",
+  "retrievedAt": "2026-12-08T07:06:25.422Z",
+  "timeframe": "2006-01-02 to 2026-12-08",
   "metrics": {
-    "totalIntradayQuotes": 11643,
-    "totalTradingDays": 6448,
+    "totalIntradayQuotes": 11644,
+    "totalTradingDays": 6449,
     "startRate22k_1g": 711,
     "startDate": "2006-01-02",
-    "currentRate22k_1g": 11995,
-    "currentDate": "2026-12-07",
-    "overallMultiplier": 16.87,
-    "overallAppreciationPct": 1587.06,
+    "currentRate22k_1g": 12010,
+    "currentDate": "2026-12-08",
+    "overallMultiplier": 16.89,
+    "overallAppreciationPct": 1589.17,
     "cagrPct": 14.46
   },
   "dailySeries": [
@@ -102887,7 +102887,7 @@
       "sma200": 13686
     },
     {
-      "sno": 5,
+      "sno": 1,
       "dateRaw": "05/12/2026 9:48 am",
       "date": "2026-12-05",
       "gold22k_1g": 12100,
@@ -102903,7 +102903,7 @@
       "sma200": 13675
     },
     {
-      "sno": 6,
+      "sno": 2,
       "dateRaw": "07/12/2026 9:39 am",
       "date": "2026-12-07",
       "gold22k_1g": 11995,
@@ -102917,6 +102917,22 @@
       "sma20": 11862,
       "sma50": 12685,
       "sma200": 13664
+    },
+    {
+      "sno": 3,
+      "dateRaw": "08/12/2026 9:35 am",
+      "date": "2026-12-08",
+      "gold22k_1g": 12010,
+      "gold22k_8g": 96080,
+      "gold22k_10g": 120100,
+      "gold24k_1g": 13102,
+      "silver_1g": 175,
+      "silver_1kg": 0,
+      "change": 15,
+      "pctChange": 0.13,
+      "sma20": 11832,
+      "sma50": 12647,
+      "sma200": 13652
     }
   ]
 }
