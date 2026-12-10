@@ -1146,6 +1146,52 @@ function renderAllForecastHorizons() {
     if (rateEl) rateEl.textContent = h['30d'].expected22kRange;
     if (sovEl) sovEl.textContent = h['30d'].expectedSovereignRange;
   }
+
+  // COMEX / MCX Overnight Gap & Next-Morning Open Predictor
+  renderComexOvernightPredictor();
+}
+
+function renderComexOvernightPredictor() {
+  const c = currentForecastData?.comexOvernightPredictor;
+  if (!c) return;
+
+  const badgeEl = document.getElementById('comex-signal-badge');
+  const projOpenEl = document.getElementById('comex-proj-open');
+  const projDiffEl = document.getElementById('comex-proj-diff');
+  const deltaEl = document.getElementById('comex-overnight-delta');
+  const driversEl = document.getElementById('comex-drivers-sub');
+  const parityEl = document.getElementById('comex-mcx-parity');
+  const spreadEl = document.getElementById('comex-parity-spread');
+  const actionEl = document.getElementById('comex-action-text');
+  const hitRateEl = document.getElementById('comex-hit-rate');
+  const noteEl = document.getElementById('comex-note-text');
+
+  if (badgeEl) {
+    badgeEl.textContent = c.badge;
+    badgeEl.classList.remove('up', 'down');
+    if (c.signal === 'GAP_UP_LOCK_NOW') badgeEl.classList.add('up');
+    else if (c.signal === 'GAP_DOWN_WAIT_AM') badgeEl.classList.add('down');
+  }
+  if (projOpenEl) projOpenEl.textContent = `₹${formatPrice(c.projectedNextOpen22k, 0)} / g`;
+  if (projDiffEl) {
+    const sign = c.projectedOpenDiffInr >= 0 ? '+' : '-';
+    const sovSign = c.projectedOpenDiffSovereign >= 0 ? '+' : '-';
+    projDiffEl.textContent = `${sign}₹${Math.abs(c.projectedOpenDiffInr)}/g (${sovSign}₹${formatPrice(Math.abs(c.projectedOpenDiffSovereign), 0)} / Sov)`;
+  }
+  if (deltaEl) {
+    deltaEl.textContent = `${c.overnightComexInrPct >= 0 ? '+' : ''}${c.overnightComexInrPct.toFixed(2)}%`;
+  }
+  if (driversEl) {
+    driversEl.textContent = `GC=F ${c.comex24hPct >= 0 ? '+' : ''}${c.comex24hPct.toFixed(2)}% • USD/INR ${c.usdInr24hPct >= 0 ? '+' : ''}${c.usdInr24hPct.toFixed(2)}%`;
+  }
+  if (parityEl) parityEl.textContent = `₹${formatPrice(c.mcxEquiv22kLanded, 0)} / g`;
+  if (spreadEl) {
+    const spSign = c.retailVsParityInr >= 0 ? '+' : '-';
+    spreadEl.textContent = `Retail spread: ${spSign}₹${formatPrice(Math.abs(c.retailVsParityInr), 0)}/g (${c.retailVsParityPct >= 0 ? '+' : ''}${c.retailVsParityPct}%)`;
+  }
+  if (actionEl) actionEl.textContent = c.action;
+  if (hitRateEl) hitRateEl.textContent = `20-Yr COMEX Lead Accuracy: ${c.historicalHitRate}`;
+  if (noteEl) noteEl.textContent = c.note;
 }
 
 function renderActiveHorizonDetail() {
