@@ -1117,6 +1117,56 @@
             </div>
           </div>
         </div>
+
+        <!-- 20-Year COMEX / MCX Overnight Lead-Lag Strategy Backtest -->
+        <div class="audit-log-container mt-4" id="comex-backtest-container">
+          <div class="audit-header">
+            <div>
+              <h4 class="sub-table-title">🌎 20-Year COMEX / MCX Overnight Lead-Lag Strategy Backtest (2006–2026)</h4>
+              <span class="sub-table-desc" id="comex-bt-desc">Tests US COMEX (GC=F) × USD/INR prior-session move (≥ ±0.5%) against next-morning 9:30 AM IST MJDTA 22K opening move</span>
+            </div>
+          </div>
+          <div class="comex-bt-kpis">
+            <div class="comex-bt-kpi">
+              <span class="comex-bt-label">Overall Hit Rate (≥ ±0.5%)</span>
+              <strong class="comex-bt-val" id="comex-bt-overall">84.0%</strong>
+              <span class="comex-bt-sub" id="comex-bt-overall-sub">2,576 / 3,067 sessions</span>
+            </div>
+            <div class="comex-bt-kpi">
+              <span class="comex-bt-label">COMEX Up (≥ +0.5%) → Higher Open</span>
+              <strong class="comex-bt-val up" id="comex-bt-up">84.1%</strong>
+              <span class="comex-bt-sub" id="comex-bt-up-sub">Avg +0.70% (+₹28/g)</span>
+            </div>
+            <div class="comex-bt-kpi">
+              <span class="comex-bt-label">COMEX Down (≤ -0.5%) → Lower Open</span>
+              <strong class="comex-bt-val down" id="comex-bt-down">83.8%</strong>
+              <span class="comex-bt-sub" id="comex-bt-down-sub">Avg -0.67% (-₹27/g)</span>
+            </div>
+            <div class="comex-bt-kpi">
+              <span class="comex-bt-label">Strong Moves (≥ ±1.0%)</span>
+              <strong class="comex-bt-val" id="comex-bt-strong">88.6% / 91.1%</strong>
+              <span class="comex-bt-sub" id="comex-bt-strong-sub">Up ≥+1%: 88.6% • Down ≤-1%: 91.1%</span>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="audit-table">
+              <thead>
+                <tr>
+                  <th>Opening Date</th>
+                  <th>Overnight COMEX+INR</th>
+                  <th>Pre-9:30 AM Signal</th>
+                  <th>Prev MJDTA</th>
+                  <th>Actual 9:30 AM Open</th>
+                  <th>Open Move</th>
+                  <th>Verdict</th>
+                </tr>
+              </thead>
+              <tbody id="comex-bt-tbody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       <!-- ============================================ -->

@@ -2792,6 +2792,66 @@ function renderBacktestUI(data) {
 
   // Render Audit Log Table
   renderAuditLogTable();
+
+  // Render 20-Year COMEX / MCX Overnight Lead-Lag Backtest
+  renderComexLeadLagBacktest(data.comexLeadLagBacktest);
+}
+
+function renderComexLeadLagBacktest(comexBt) {
+  if (!comexBt) return;
+
+  const overallEl = document.getElementById('comex-bt-overall');
+  const overallSubEl = document.getElementById('comex-bt-overall-sub');
+  const upEl = document.getElementById('comex-bt-up');
+  const upSubEl = document.getElementById('comex-bt-up-sub');
+  const downEl = document.getElementById('comex-bt-down');
+  const downSubEl = document.getElementById('comex-bt-down-sub');
+  const strongEl = document.getElementById('comex-bt-strong');
+  const strongSubEl = document.getElementById('comex-bt-strong-sub');
+  const tbody = document.getElementById('comex-bt-tbody');
+
+  if (overallEl) overallEl.textContent = `${comexBt.overallHitRatePct}%`;
+  if (overallSubEl) overallSubEl.textContent = `${comexBt.totalHits.toLocaleString('en-IN')} / ${comexBt.totalEvaluated.toLocaleString('en-IN')} sessions`;
+
+  if (comexBt.upMoves && upEl && upSubEl) {
+    upEl.textContent = `${comexBt.upMoves.hitRatePct}%`;
+    upSubEl.textContent = `${comexBt.upMoves.hits}/${comexBt.upMoves.total} • Avg +${comexBt.upMoves.avgNextDayPct}% (+₹${comexBt.upMoves.avgNextDayInr}/g)`;
+  }
+  if (comexBt.downMoves && downEl && downSubEl) {
+    downEl.textContent = `${comexBt.downMoves.hitRatePct}%`;
+    downSubEl.textContent = `${comexBt.downMoves.hits}/${comexBt.downMoves.total} • Avg ${comexBt.downMoves.avgNextDayPct}% (₹${comexBt.downMoves.avgNextDayInr}/g)`;
+  }
+  if (comexBt.strongUpMoves && comexBt.strongDownMoves && strongEl && strongSubEl) {
+    strongEl.textContent = `${comexBt.strongUpMoves.hitRatePct}% / ${comexBt.strongDownMoves.hitRatePct}%`;
+    strongSubEl.textContent = `Up ≥+1%: ${comexBt.strongUpMoves.hitRatePct}% • Down ≤-1%: ${comexBt.strongDownMoves.hitRatePct}%`;
+  }
+
+  if (tbody && Array.isArray(comexBt.recentEvents)) {
+    tbody.innerHTML = comexBt.recentEvents.map(ev => {
+      const isUp = ev.signal === 'GAP_UP';
+      const sigBadge = isUp
+        ? '<span class="sig-call-badge sig-buy">🔥 LOCK BEFORE 9:30 AM</span>'
+        : '<span class="sig-call-badge sig-avoid">📉 WAIT AFTER 9:45 AM</span>';
+      const comexTxt = `${ev.comexInrPct >= 0 ? '+' : ''}${ev.comexInrPct}%`;
+      const diffSign = ev.diffInr >= 0 ? '+' : '-';
+      const sovSign = ev.sovereignDiff >= 0 ? '+' : '-';
+      const moveTxt = `${diffSign}₹${Math.abs(ev.diffInr)}/g (${ev.diffPct >= 0 ? '+' : ''}${ev.diffPct}%)`;
+      const sovTxt = `${sovSign}₹${Math.abs(ev.sovereignDiff).toLocaleString('en-IN')}/Sov`;
+      const verdictCls = ev.outcome === 'HIT' ? 'outcome-win' : (ev.outcome === 'MISS' ? 'outcome-loss' : 'outcome-neutral');
+      const verdictLabel = ev.outcome === 'HIT' ? '✅ HIT' : (ev.outcome === 'MISS' ? '❌ MISS' : '➖ FLAT');
+      return `
+        <tr>
+          <td><code>${ev.date}</code></td>
+          <td><strong>${comexTxt}</strong></td>
+          <td>${sigBadge}</td>
+          <td>₹${ev.prevMjdta.toLocaleString('en-IN')}/g</td>
+          <td><strong>₹${ev.actualOpen.toLocaleString('en-IN')}/g</strong></td>
+          <td><strong>${moveTxt}</strong><br><small class="text-muted">${sovTxt}</small></td>
+          <td><span class="outcome-badge ${verdictCls}">${verdictLabel}</span></td>
+        </tr>
+      `;
+    }).join('');
+  }
 }
 
 function updateBacktestMetricsDisplay(year = 'all') {

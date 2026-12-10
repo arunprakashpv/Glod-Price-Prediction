@@ -361,6 +361,100 @@ function computeMacroCorrelations(series, alignedMacro) {
   };
 }
 
+function computeComexLeadLagBacktest(series, alignedMacro) {
+  const initBucket = () => ({ total: 0, hits: 0, sumPct: 0, sumInr: 0 });
+  const up = initBucket();
+  const down = initBucket();
+  const strongUp = initBucket();
+  const strongDown = initBucket();
+  const events = [];
+
+  for (let i = 2; i < series.length; i++) {
+    const cur = series[i];
+    const prev = series[i - 1];
+    const mPrev = alignedMacro[i - 1];
+    const mPrev2 = alignedMacro[i - 2];
+    if (!mPrev || !mPrev2 || !mPrev.rawSpotInr22k || !mPrev2.rawSpotInr22k || mPrev.date === mPrev2.date) continue;
+
+    const comexInrPct = ((mPrev.rawSpotInr22k - mPrev2.rawSpotInr22k) / mPrev2.rawSpotInr22k) * 100;
+    const diffInr = cur.gold22k_1g - prev.gold22k_1g;
+    const diffPct = (diffInr / prev.gold22k_1g) * 100;
+
+    if (comexInrPct >= 0.5) {
+      const hit = diffInr > 0;
+      up.total++;
+      if (hit) up.hits++;
+      up.sumPct += diffPct;
+      up.sumInr += diffInr;
+      if (comexInrPct >= 1.0) {
+        strongUp.total++;
+        if (hit) strongUp.hits++;
+        strongUp.sumPct += diffPct;
+        strongUp.sumInr += diffInr;
+      }
+      events.push({
+        date: cur.date,
+        prevDate: prev.date,
+        comexInrPct: +comexInrPct.toFixed(2),
+        signal: 'GAP_UP',
+        prevMjdta: prev.gold22k_1g,
+        actualOpen: cur.gold22k_1g,
+        diffInr,
+        diffPct: +diffPct.toFixed(2),
+        sovereignDiff: diffInr * 8,
+        outcome: hit ? 'HIT' : (diffInr === 0 ? 'FLAT' : 'MISS')
+      });
+    } else if (comexInrPct <= -0.5) {
+      const hit = diffInr < 0;
+      down.total++;
+      if (hit) down.hits++;
+      down.sumPct += diffPct;
+      down.sumInr += diffInr;
+      if (comexInrPct <= -1.0) {
+        strongDown.total++;
+        if (hit) strongDown.hits++;
+        strongDown.sumPct += diffPct;
+        strongDown.sumInr += diffInr;
+      }
+      events.push({
+        date: cur.date,
+        prevDate: prev.date,
+        comexInrPct: +comexInrPct.toFixed(2),
+        signal: 'GAP_DOWN',
+        prevMjdta: prev.gold22k_1g,
+        actualOpen: cur.gold22k_1g,
+        diffInr,
+        diffPct: +diffPct.toFixed(2),
+        sovereignDiff: diffInr * 8,
+        outcome: hit ? 'HIT' : (diffInr === 0 ? 'FLAT' : 'MISS')
+      });
+    }
+  }
+
+  const fmt = (b) => ({
+    total: b.total,
+    hits: b.hits,
+    hitRatePct: b.total ? +((b.hits / b.total) * 100).toFixed(1) : 0,
+    avgNextDayPct: b.total ? +(b.sumPct / b.total).toFixed(2) : 0,
+    avgNextDayInr: b.total ? Math.round(b.sumInr / b.total) : 0
+  });
+
+  const totalSignals = up.total + down.total;
+  const totalHits = up.hits + down.hits;
+
+  return {
+    methodology: 'Tests US COMEX (GC=F) × USD/INR prior-session move (>= ±0.5%) vs next-morning 9:30 AM IST MJDTA 22K opening move across 20 years.',
+    totalEvaluated: totalSignals,
+    totalHits,
+    overallHitRatePct: totalSignals ? +((totalHits / totalSignals) * 100).toFixed(1) : 0,
+    upMoves: fmt(up),
+    downMoves: fmt(down),
+    strongUpMoves: fmt(strongUp),
+    strongDownMoves: fmt(strongDown),
+    recentEvents: events.slice(-30).reverse()
+  };
+}
+
 function evaluateNextDayOutcome(series, idx, price, signal) {
   if (idx + 1 >= series.length) {
     return {
@@ -905,6 +999,7 @@ function runBacktest() {
   const dailyScorecardDesc = [...dailyScorecardAll].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   const yesterdayCheck = dailyScorecardDesc[1] || null;
   const todayCard = dailyScorecardDesc[0] || null;
+  const comexLeadLagBacktest = computeComexLeadLagBacktest(series, alignedMacro);
 
   return {
     summary: {
@@ -939,6 +1034,7 @@ function runBacktest() {
     },
     macroBacktestSummary,
     macroCorrelations,
+    comexLeadLagBacktest,
     currentMarketSetup: {
       asOfDate: lastDay.date,
       asOfRaw: lastDay.dateRaw,
