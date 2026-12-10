@@ -96,13 +96,37 @@
       <button class="btn-dismiss-alert" id="dismiss-storm-btn">Dismiss</button>
     </div>
 
+    <!-- ENTERPRISE WORKSPACE NAVIGATION -->
+    <nav class="enterprise-nav" id="enterprise-nav" aria-label="Enterprise Workspace Navigation">
+      <div class="enterprise-nav-tabs">
+        <button type="button" class="ws-tab active" data-ws-target="market" id="ws-tab-market">
+          <span>📊</span> Live Market &amp; Forecast
+        </button>
+        <button type="button" class="ws-tab" data-ws-target="backtest" id="ws-tab-backtest">
+          <span>🧪</span> 20-Yr Backtest &amp; COMEX
+        </button>
+        <button type="button" class="ws-tab" data-ws-target="macro" id="ws-tab-macro">
+          <span>🌍</span> Global Macro &amp; Charts
+        </button>
+        <button type="button" class="ws-tab" data-ws-target="tools" id="ws-tab-tools">
+          <span>🧮</span> Jewellery &amp; What-If Tools
+        </button>
+        <button type="button" class="ws-tab" data-ws-target="all" id="ws-tab-all">
+          <span>📋</span> Full Terminal
+        </button>
+      </div>
+      <div class="enterprise-nav-meta">
+        <span class="ws-meta-pill">4 Bullion Feeds • 20-Yr Backtest • COMEX Lead-Lag</span>
+      </div>
+    </nav>
+
     <!-- MAIN GRID LAYOUT -->
     <main class="dashboard-grid">
 
       <!-- ============================================ -->
       <!-- SECTION 1: INDIAN RETAIL GOLD BUYER HERO -->
       <!-- ============================================ -->
-      <section class="card india-retail-card" id="section-india-retail">
+      <section class="card india-retail-card" id="section-india-retail" data-ws="market">
         <div class="card-header">
           <div>
             <div class="india-badge-row">
@@ -301,7 +325,7 @@
       <!-- ============================================ -->
       <!-- SECTION 1.5: INDIAN BULLION ASSOCIATIONS & GRT LIVE DESK -->
       <!-- ============================================ -->
-      <section class="card top3-orgs-card" id="section-top3-orgs">
+      <section class="card top3-orgs-card" id="section-top3-orgs" data-ws="market">
         <div class="card-header">
           <div>
             <div class="orgs-badge-row">
@@ -575,7 +599,7 @@
       <!-- ============================================ -->
       <!-- SECTION 2: AUTONOMOUS 3-HOUR BULLION FORECASTER -->
       <!-- ============================================ -->
-      <section class="card ai-forecast-card" id="section-ai-forecast">
+      <section class="card ai-forecast-card" id="section-ai-forecast" data-ws="market">
         <div class="card-header">
           <div>
             <div class="ai-header-badge">
@@ -810,7 +834,7 @@
       <!-- ============================================ -->
       <!-- SECTION 2.5: 20-YEAR STRATEGY BACKTEST LAB -->
       <!-- ============================================ -->
-      <section class="card backtest-lab-card" id="section-backtest-lab">
+      <section class="card backtest-lab-card" id="section-backtest-lab" data-ws="backtest">
         <div class="card-header">
           <div>
             <div class="backtest-badge-row">
@@ -1172,7 +1196,7 @@
       <!-- ============================================ -->
       <!-- SECTION 3: RETAIL JEWELLERY & COIN CALCULATOR -->
       <!-- ============================================ -->
-      <section class="card calculator-card" id="section-calculator">
+      <section class="card calculator-card" id="section-calculator" data-ws="tools">
         <div class="card-header">
           <div>
             <h2 class="section-heading">Indian Retail Jewellery & Coin Billing Calculator</h2>
@@ -1274,7 +1298,7 @@
       <!-- ============================================ -->
       <!-- SECTION 4: THE 4 GOLDEN MACRO RULES CHEAT SHEET -->
       <!-- ============================================ -->
-      <section class="card macro-rules-card" id="section-macro-rules">
+      <section class="card macro-rules-card" id="section-macro-rules" data-ws="macro">
         <div class="card-header">
           <div>
             <div class="rules-badge">
@@ -1446,7 +1470,7 @@
       <!-- ============================================ -->
       <!-- SECTION 5: MASTER BREAKOUT PREDICTOR HERO -->
       <!-- ============================================ -->
-      <section class="card hero-breakout-card">
+      <section class="card hero-breakout-card" data-ws="macro">
         <div class="card-header">
           <div>
             <h2 class="section-heading">Core Macro Breakout Probability Engine (&ge; 8/10 Drivers)</h2>
@@ -1568,7 +1592,7 @@
       <!-- ============================================ -->
       <!-- SECTION 5: LIVE ASSET CARDS (THE MATRIX) -->
       <!-- ============================================ -->
-      <section class="cards-row">
+      <section class="cards-row" data-ws="macro">
         <!-- GOLD TARGET ASSET CARD -->
         <div class="asset-card featured-gold">
           <div class="asset-top">
@@ -1719,7 +1743,7 @@
       <!-- ============================================ -->
       <!-- SECTION 6: VISUAL ANALYSIS HUB (TABS) -->
       <!-- ============================================ -->
-      <section class="card visual-hub-card">
+      <section class="card visual-hub-card" data-ws="macro">
         <div class="card-header hub-header">
           <div class="tab-controls">
             <button class="tab-btn active" data-tab="tab-overlay">Multi-Asset Normalization</button>
@@ -1819,7 +1843,7 @@
       <!-- ============================================ -->
       <!-- SECTION 7: INTERACTIVE WHAT-IF SIMULATOR -->
       <!-- ============================================ -->
-      <section class="card simulator-card">
+      <section class="card simulator-card" data-ws="tools">
         <div class="card-header">
           <div>
             <h2 class="section-heading">Core &ge;8/10 Macro Shock Scenario Simulator</h2>
@@ -1933,7 +1957,7 @@
       <!-- ============================================ -->
       <!-- SECTION 8: MACRO PLAYBOOK & THEORY GUIDE -->
       <!-- ============================================ -->
-      <section class="card playbook-card">
+      <section class="card playbook-card" data-ws="tools">
         <div class="card-header">
           <h2 class="section-heading">Core &ge; 8/10 Macro Driver Playbook</h2>
           <span class="badge-analyst">2006–2026 VALIDATED</span>

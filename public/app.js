@@ -1820,17 +1820,58 @@ function applySimulationResult(sim) {
 // ---------------------------------------------------------------------
 // 8. EVENT LISTENERS & SETUP
 // ---------------------------------------------------------------------
+function switchWorkspaceTab(target = 'market', scrollIntoView = false) {
+  const validTargets = ['market', 'backtest', 'macro', 'tools', 'all'];
+  const activeWs = validTargets.includes(target) ? target : 'market';
+
+  document.querySelectorAll('.ws-tab').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-ws-target') === activeWs);
+  });
+
+  document.querySelectorAll('main.dashboard-grid > [data-ws]').forEach(sec => {
+    const secWs = sec.getAttribute('data-ws');
+    const shouldShow = (activeWs === 'all') || (secWs === activeWs);
+    sec.classList.toggle('ws-hidden', !shouldShow);
+  });
+
+  try { localStorage.setItem('aurum_ws_tab', activeWs); } catch (e) {}
+
+  // Trigger Chart.js resize when hidden canvases become visible
+  setTimeout(() => {
+    window.dispatchEvent(new Event('resize'));
+  }, 50);
+
+  if (scrollIntoView) {
+    document.getElementById('enterprise-nav')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
 function setupEventListeners() {
+  // Enterprise Workspace Tabs
+  document.querySelectorAll('.ws-tab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-ws-target');
+      switchWorkspaceTab(target, false);
+    });
+  });
+
+  // Restore saved workspace tab (default: Live Market & Forecast)
+  let savedWs = 'market';
+  try { savedWs = localStorage.getItem('aurum_ws_tab') || 'market'; } catch (e) {}
+  switchWorkspaceTab(savedWs, false);
+
   // Mode View Switchers
   document.getElementById('btn-mode-india')?.addEventListener('click', () => {
     document.getElementById('btn-mode-india').classList.add('active');
     document.getElementById('btn-mode-global').classList.remove('active');
+    switchWorkspaceTab('market', false);
     document.getElementById('section-india-retail')?.scrollIntoView({ behavior: 'smooth' });
   });
 
   document.getElementById('btn-mode-global')?.addEventListener('click', () => {
     document.getElementById('btn-mode-global').classList.add('active');
     document.getElementById('btn-mode-india').classList.remove('active');
+    switchWorkspaceTab('macro', false);
     document.querySelector('.hero-breakout-card')?.scrollIntoView({ behavior: 'smooth' });
   });
 
@@ -1869,16 +1910,19 @@ function setupEventListeners() {
 
   // Header 3-Hour Forecast Jump button
   document.getElementById('btn-header-forecast')?.addEventListener('click', () => {
+    switchWorkspaceTab('market', false);
     document.getElementById('section-ai-forecast')?.scrollIntoView({ behavior: 'smooth' });
   });
 
   // Header Top 3 Orgs Jump button
   document.getElementById('btn-header-orgs')?.addEventListener('click', () => {
+    switchWorkspaceTab('market', false);
     document.getElementById('section-top3-orgs')?.scrollIntoView({ behavior: 'smooth' });
   });
 
   // Header 20-Year Backtest Jump button
   document.getElementById('btn-header-backtest')?.addEventListener('click', () => {
+    switchWorkspaceTab('backtest', false);
     document.getElementById('section-backtest-lab')?.scrollIntoView({ behavior: 'smooth' });
   });
 
