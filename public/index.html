@@ -99,8 +99,11 @@
     <!-- ENTERPRISE WORKSPACE NAVIGATION -->
     <nav class="enterprise-nav" id="enterprise-nav" aria-label="Enterprise Workspace Navigation">
       <div class="enterprise-nav-tabs">
-        <button type="button" class="ws-tab active" data-ws-target="market" id="ws-tab-market">
-          <span>📊</span> Live Market &amp; Forecast
+        <button type="button" class="ws-tab active" data-ws-target="overview" id="ws-tab-overview">
+          <span>🎯</span> Today &amp; Tomorrow Outlook
+        </button>
+        <button type="button" class="ws-tab" data-ws-target="orgs" id="ws-tab-orgs">
+          <span>🏛️</span> Live Bullion Boards
         </button>
         <button type="button" class="ws-tab" data-ws-target="backtest" id="ws-tab-backtest">
           <span>🧪</span> 20-Yr Backtest &amp; COMEX
@@ -126,7 +129,7 @@
       <!-- ============================================ -->
       <!-- SECTION 1: INDIAN RETAIL GOLD BUYER HERO -->
       <!-- ============================================ -->
-      <section class="card india-retail-card" id="section-india-retail" data-ws="market">
+      <section class="card india-retail-card" id="section-india-retail" data-ws="overview" style="order: 2;">
         <div class="card-header">
           <div>
             <div class="india-badge-row">
@@ -325,7 +328,7 @@
       <!-- ============================================ -->
       <!-- SECTION 1.5: INDIAN BULLION ASSOCIATIONS & GRT LIVE DESK -->
       <!-- ============================================ -->
-      <section class="card top3-orgs-card" id="section-top3-orgs" data-ws="market">
+      <section class="card top3-orgs-card" id="section-top3-orgs" data-ws="orgs">
         <div class="card-header">
           <div>
             <div class="orgs-badge-row">
@@ -599,7 +602,7 @@
       <!-- ============================================ -->
       <!-- SECTION 2: AUTONOMOUS 3-HOUR BULLION FORECASTER -->
       <!-- ============================================ -->
-      <section class="card ai-forecast-card" id="section-ai-forecast" data-ws="market">
+      <section class="card ai-forecast-card" id="section-ai-forecast" data-ws="overview" style="order: 1;">
         <div class="card-header">
           <div>
             <div class="ai-header-badge">
@@ -709,6 +712,34 @@
             </div>
           </div>
           <p class="comex-note-text" id="comex-note-text">Evaluating overnight COMEX (GC=F) and USD/INR parity against MJDTA morning fixing...</p>
+        </div>
+
+        <!-- PREDICTION CONFIRMATIONS SUMMARY STRIP (ON MAIN DASHBOARD) -->
+        <div class="comex-overnight-box" id="overview-confirmations-box" style="margin-top: 4px;">
+          <div class="comex-box-header">
+            <div class="comex-title-group">
+              <span class="comex-pill">✅ PREDICTION CONFIRMATIONS</span>
+              <span class="comex-subtitle">Live verification of recent Strategy Calls &amp; COMEX Overnight Gaps against actual MJDTA rates</span>
+            </div>
+            <button type="button" class="ws-tab" id="btn-goto-full-backtest" style="padding: 4px 10px; font-size: 0.75rem;">View Full 20-Yr Log →</button>
+          </div>
+          <div class="table-responsive">
+            <table class="audit-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Model Signal / COMEX Lead</th>
+                  <th>Rate at Call</th>
+                  <th>Next Fixing (Actual)</th>
+                  <th>Move (₹/g)</th>
+                  <th>Confirmation</th>
+                </tr>
+              </thead>
+              <tbody id="overview-confirmations-tbody">
+                <tr><td colspan="6" class="text-muted">Loading prediction confirmations...</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
         <!-- DETAILED STRATEGIC ASSESSMENT OF SELECTED HORIZON -->

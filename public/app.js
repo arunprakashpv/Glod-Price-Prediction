@@ -1820,9 +1820,9 @@ function applySimulationResult(sim) {
 // ---------------------------------------------------------------------
 // 8. EVENT LISTENERS & SETUP
 // ---------------------------------------------------------------------
-function switchWorkspaceTab(target = 'market', scrollIntoView = false) {
-  const validTargets = ['market', 'backtest', 'macro', 'tools', 'all'];
-  const activeWs = validTargets.includes(target) ? target : 'market';
+function switchWorkspaceTab(target = 'overview', scrollIntoView = false) {
+  const validTargets = ['overview', 'orgs', 'backtest', 'macro', 'tools', 'all'];
+  const activeWs = validTargets.includes(target) ? target : 'overview';
 
   document.querySelectorAll('.ws-tab').forEach(btn => {
     btn.classList.toggle('active', btn.getAttribute('data-ws-target') === activeWs);
@@ -1855,16 +1855,17 @@ function setupEventListeners() {
     });
   });
 
-  // Restore saved workspace tab (default: Live Market & Forecast)
-  let savedWs = 'market';
-  try { savedWs = localStorage.getItem('aurum_ws_tab') || 'market'; } catch (e) {}
+  // Restore saved workspace tab (default: Today & Tomorrow Outlook)
+  let savedWs = 'overview';
+  try { savedWs = localStorage.getItem('aurum_ws_tab') || 'overview'; } catch (e) {}
+  if (savedWs === 'market') savedWs = 'overview';
   switchWorkspaceTab(savedWs, false);
 
   // Mode View Switchers
   document.getElementById('btn-mode-india')?.addEventListener('click', () => {
     document.getElementById('btn-mode-india').classList.add('active');
     document.getElementById('btn-mode-global').classList.remove('active');
-    switchWorkspaceTab('market', false);
+    switchWorkspaceTab('overview', false);
     document.getElementById('section-india-retail')?.scrollIntoView({ behavior: 'smooth' });
   });
 
@@ -1910,14 +1911,19 @@ function setupEventListeners() {
 
   // Header 3-Hour Forecast Jump button
   document.getElementById('btn-header-forecast')?.addEventListener('click', () => {
-    switchWorkspaceTab('market', false);
+    switchWorkspaceTab('overview', false);
     document.getElementById('section-ai-forecast')?.scrollIntoView({ behavior: 'smooth' });
   });
 
   // Header Top 3 Orgs Jump button
   document.getElementById('btn-header-orgs')?.addEventListener('click', () => {
-    switchWorkspaceTab('market', false);
+    switchWorkspaceTab('orgs', false);
     document.getElementById('section-top3-orgs')?.scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // Overview "View Full 20-Yr Log" button
+  document.getElementById('btn-goto-full-backtest')?.addEventListener('click', () => {
+    switchWorkspaceTab('backtest', true);
   });
 
   // Header 20-Year Backtest Jump button
@@ -2839,6 +2845,44 @@ function renderBacktestUI(data) {
 
   // Render 20-Year COMEX / MCX Overnight Lead-Lag Backtest
   renderComexLeadLagBacktest(data.comexLeadLagBacktest);
+
+  // Render Overview Confirmations Strip on Main Dashboard
+  renderOverviewConfirmations(data);
+}
+
+function renderOverviewConfirmations(data) {
+  const tbody = document.getElementById('overview-confirmations-tbody');
+  if (!tbody || !data) return;
+
+  const rows = [];
+  if (Array.isArray(data.dailyScorecard)) {
+    rows.push(...data.dailyScorecard.slice(0, 6));
+  }
+
+  if (!rows.length) {
+    tbody.innerHTML = '<tr><td colspan="6" class="text-muted">No confirmations available yet.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = rows.map(s => {
+    const sigCls = s.signalType === 'BUY_NOW' ? 'sig-buy' : (s.signalType === 'ACCUMULATE' ? 'sig-acc' : (s.signalType === 'AVOID_WAIT' ? 'sig-avoid' : 'sig-hold'));
+    const nextTxt = s.nextDayPrice ? `₹${s.nextDayPrice.toLocaleString('en-IN')}/g (${s.nextDayDate})` : 'Pending next fixing';
+    const diffSign = s.nextDayDiff >= 0 ? '+' : '-';
+    const moveTxt = s.nextDayPrice ? `${diffSign}₹${Math.abs(s.nextDayDiff)}/g (${s.nextDayPct >= 0 ? '+' : ''}${s.nextDayPct}%)` : '--';
+    const st = s.nextDayStatus || 'PENDING';
+    const badgeCls = st === 'SUCCEEDED' ? 'outcome-win' : (st === 'MISSED' ? 'outcome-loss' : 'outcome-neutral');
+    const badgeLbl = st === 'SUCCEEDED' ? '✅ CONFIRMED' : (st === 'MISSED' ? '❌ MISSED' : (st === 'PENDING' ? '⏳ LIVE / PENDING' : '➖ FLAT'));
+    return `
+      <tr>
+        <td><code>${s.date}</code></td>
+        <td><span class="sig-call-badge ${sigCls}">${s.signalLabel || s.signalType}</span></td>
+        <td><strong>₹${s.price.toLocaleString('en-IN')}/g</strong></td>
+        <td>${nextTxt}</td>
+        <td><strong>${moveTxt}</strong></td>
+        <td><span class="outcome-badge ${badgeCls}">${badgeLbl}</span><br><small class="text-muted">${s.nextDayReason || ''}</small></td>
+      </tr>
+    `;
+  }).join('');
 }
 
 function renderComexLeadLagBacktest(comexBt) {
