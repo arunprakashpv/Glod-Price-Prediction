@@ -718,25 +718,30 @@
         <div class="comex-overnight-box" id="overview-confirmations-box" style="margin-top: 4px;">
           <div class="comex-box-header">
             <div class="comex-title-group">
-              <span class="comex-pill">✅ PREDICTION CONFIRMATIONS</span>
-              <span class="comex-subtitle">Live verification of recent Strategy Calls &amp; COMEX Overnight Gaps against actual MJDTA rates</span>
+              <span class="comex-pill">⚡ ACTIVE SIGNAL CONFIRMATIONS</span>
+              <span class="comex-subtitle" id="overview-conf-subtitle">Actionable COMEX/MCX Overnight Lead-Lag &amp; Strategy Dip signals verified against actual MJDTA rates</span>
             </div>
-            <button type="button" class="ws-tab" id="btn-goto-full-backtest" style="padding: 4px 10px; font-size: 0.75rem;">View Full 20-Yr Log →</button>
+            <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap;">
+              <button type="button" class="ws-tab active" id="btn-ov-mode-comex" style="padding: 4px 10px; font-size: 0.75rem;">🌎 COMEX/MCX Signals</button>
+              <button type="button" class="ws-tab" id="btn-ov-mode-strategy" style="padding: 4px 10px; font-size: 0.75rem;">⚡ Strategy Dip Signals</button>
+              <button type="button" class="ws-tab" id="btn-goto-full-backtest" style="padding: 4px 10px; font-size: 0.75rem;">Full 20-Yr Log →</button>
+            </div>
           </div>
           <div class="table-responsive">
             <table class="audit-table">
-              <thead>
+              <thead id="overview-confirmations-thead">
                 <tr>
-                  <th>Date</th>
-                  <th>Model Signal / COMEX Lead</th>
-                  <th>Rate at Call</th>
-                  <th>Next Fixing (Actual)</th>
-                  <th>Move (₹/g)</th>
+                  <th>Opening Date</th>
+                  <th>Overnight COMEX+INR</th>
+                  <th>Active Signal</th>
+                  <th>Prev Rate</th>
+                  <th>Actual Open</th>
+                  <th>Move (₹/g &amp; Sov)</th>
                   <th>Confirmation</th>
                 </tr>
               </thead>
               <tbody id="overview-confirmations-tbody">
-                <tr><td colspan="6" class="text-muted">Loading prediction confirmations...</td></tr>
+                <tr><td colspan="7" class="text-muted">Loading active signal confirmations...</td></tr>
               </tbody>
             </table>
           </div>

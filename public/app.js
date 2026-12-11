@@ -1921,9 +1921,21 @@ function setupEventListeners() {
     document.getElementById('section-top3-orgs')?.scrollIntoView({ behavior: 'smooth' });
   });
 
-  // Overview "View Full 20-Yr Log" button
+  // Overview "View Full 20-Yr Log" & Active Signal Mode buttons
   document.getElementById('btn-goto-full-backtest')?.addEventListener('click', () => {
     switchWorkspaceTab('backtest', true);
+  });
+  document.getElementById('btn-ov-mode-comex')?.addEventListener('click', () => {
+    overviewConfMode = 'comex';
+    document.getElementById('btn-ov-mode-comex')?.classList.add('active');
+    document.getElementById('btn-ov-mode-strategy')?.classList.remove('active');
+    if (backtestDataCache) renderOverviewConfirmations(backtestDataCache);
+  });
+  document.getElementById('btn-ov-mode-strategy')?.addEventListener('click', () => {
+    overviewConfMode = 'strategy';
+    document.getElementById('btn-ov-mode-strategy')?.classList.add('active');
+    document.getElementById('btn-ov-mode-comex')?.classList.remove('active');
+    if (backtestDataCache) renderOverviewConfirmations(backtestDataCache);
   });
 
   // Header 20-Year Backtest Jump button
@@ -2850,22 +2862,88 @@ function renderBacktestUI(data) {
   renderOverviewConfirmations(data);
 }
 
+let overviewConfMode = 'comex';
+
 function renderOverviewConfirmations(data) {
+  const thead = document.getElementById('overview-confirmations-thead');
   const tbody = document.getElementById('overview-confirmations-tbody');
+  const subEl = document.getElementById('overview-conf-subtitle');
   if (!tbody || !data) return;
 
-  const rows = [];
-  if (Array.isArray(data.dailyScorecard)) {
-    rows.push(...data.dailyScorecard.slice(0, 6));
+  if (overviewConfMode === 'comex') {
+    const bt = data.comexLeadLagBacktest;
+    if (subEl && bt) {
+      subEl.textContent = `20-Yr COMEX/MCX Overnight Lead-Lag Accuracy: ${bt.overallHitRatePct}% (${bt.totalHits.toLocaleString('en-IN')}/${bt.totalEvaluated.toLocaleString('en-IN')} sessions)`;
+    }
+    if (thead) {
+      thead.innerHTML = `
+        <tr>
+          <th>Opening Date</th>
+          <th>Overnight COMEX+INR</th>
+          <th>Active Signal</th>
+          <th>Prev Rate</th>
+          <th>Actual Open</th>
+          <th>Move (₹/g &amp; Sov)</th>
+          <th>Confirmation</th>
+        </tr>
+      `;
+    }
+    const events = bt?.recentEvents?.slice(0, 8) || [];
+    if (!events.length) {
+      tbody.innerHTML = '<tr><td colspan="7" class="text-muted">No COMEX/MCX active signals available.</td></tr>';
+      return;
+    }
+    tbody.innerHTML = events.map(ev => {
+      const isUp = ev.signal === 'GAP_UP';
+      const sigBadge = isUp
+        ? '<span class="sig-call-badge sig-buy">🔥 LOCK BEFORE 9:30 AM</span>'
+        : '<span class="sig-call-badge sig-avoid">📉 WAIT AFTER 9:45 AM</span>';
+      const comexTxt = `${ev.comexInrPct >= 0 ? '+' : ''}${ev.comexInrPct}%`;
+      const diffSign = ev.diffInr >= 0 ? '+' : '-';
+      const sovSign = ev.sovereignDiff >= 0 ? '+' : '-';
+      const moveTxt = `${diffSign}₹${Math.abs(ev.diffInr)}/g (${ev.diffPct >= 0 ? '+' : ''}${ev.diffPct}%)`;
+      const sovTxt = `${sovSign}₹${Math.abs(ev.sovereignDiff).toLocaleString('en-IN')}/Sov`;
+      const verdictCls = ev.outcome === 'HIT' ? 'outcome-win' : (ev.outcome === 'MISS' ? 'outcome-loss' : 'outcome-neutral');
+      const verdictLabel = ev.outcome === 'HIT' ? '✅ HIT' : (ev.outcome === 'MISS' ? '❌ MISS' : '➖ FLAT');
+      return `
+        <tr>
+          <td><code>${ev.date}</code></td>
+          <td><strong>${comexTxt}</strong></td>
+          <td>${sigBadge}</td>
+          <td>₹${ev.prevMjdta.toLocaleString('en-IN')}/g</td>
+          <td><strong>₹${ev.actualOpen.toLocaleString('en-IN')}/g</strong></td>
+          <td><strong>${moveTxt}</strong><br><small class="text-muted">${sovTxt}</small></td>
+          <td><span class="outcome-badge ${verdictCls}">${verdictLabel}</span></td>
+        </tr>
+      `;
+    }).join('');
+    return;
   }
 
+  // Strategy Dip Signals mode (actionable BUY_NOW / ACCUMULATE / AVOID_WAIT only)
+  if (subEl && data.summary) {
+    subEl.textContent = `20-Yr Combined Strategy Dip Accuracy: ${data.summary.winRatePct}% (${data.summary.totalDipSignalsEvaluated.toLocaleString('en-IN')} active signals)`;
+  }
+  if (thead) {
+    thead.innerHTML = `
+      <tr>
+        <th>Signal Date</th>
+        <th>Active Signal</th>
+        <th>Rate at Signal</th>
+        <th>Next Fixing (Actual)</th>
+        <th>Move (₹/g)</th>
+        <th>Confirmation</th>
+      </tr>
+    `;
+  }
+  const rows = Array.isArray(data.allSignals) ? data.allSignals.slice(0, 8) : [];
   if (!rows.length) {
-    tbody.innerHTML = '<tr><td colspan="6" class="text-muted">No confirmations available yet.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" class="text-muted">No active strategy signals available.</td></tr>';
     return;
   }
 
   tbody.innerHTML = rows.map(s => {
-    const sigCls = s.signalType === 'BUY_NOW' ? 'sig-buy' : (s.signalType === 'ACCUMULATE' ? 'sig-acc' : (s.signalType === 'AVOID_WAIT' ? 'sig-avoid' : 'sig-hold'));
+    const sigCls = s.signalType === 'BUY_NOW' ? 'sig-buy' : (s.signalType === 'ACCUMULATE' ? 'sig-acc' : 'sig-avoid');
     const nextTxt = s.nextDayPrice ? `₹${s.nextDayPrice.toLocaleString('en-IN')}/g (${s.nextDayDate})` : 'Pending next fixing';
     const diffSign = s.nextDayDiff >= 0 ? '+' : '-';
     const moveTxt = s.nextDayPrice ? `${diffSign}₹${Math.abs(s.nextDayDiff)}/g (${s.nextDayPct >= 0 ? '+' : ''}${s.nextDayPct}%)` : '--';
