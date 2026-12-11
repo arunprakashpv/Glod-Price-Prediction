@@ -3,18 +3,18 @@
   "sourceUrl": "https://www.thejewellersassociation.org",
   "association": "MJDTA (Madras Jewellers & Diamond Traders’ Association)",
   "jurisdiction": "Chennai / Tamil Nadu (Official Benchmark for GRT Jewellers, Lalitha, NAC)",
-  "retrievedAt": "2026-12-10T04:47:36.373Z",
-  "timeframe": "2006-01-02 to 2026-12-10",
+  "retrievedAt": "2026-12-11T04:19:26.571Z",
+  "timeframe": "2006-01-02 to 2026-12-11",
   "metrics": {
-    "totalIntradayQuotes": 11646,
-    "totalTradingDays": 6451,
+    "totalIntradayQuotes": 11647,
+    "totalTradingDays": 6452,
     "startRate22k_1g": 711,
     "startDate": "2006-01-02",
-    "currentRate22k_1g": 12025,
-    "currentDate": "2026-12-10",
-    "overallMultiplier": 16.91,
-    "overallAppreciationPct": 1591.28,
-    "cagrPct": 14.46
+    "currentRate22k_1g": 11660,
+    "currentDate": "2026-12-11",
+    "overallMultiplier": 16.4,
+    "overallAppreciationPct": 1539.94,
+    "cagrPct": 14.29
   },
   "dailySeries": [
     {
@@ -102919,7 +102919,7 @@
       "sma200": 13664
     },
     {
-      "sno": 2,
+      "sno": 1,
       "dateRaw": "08/12/2026 9:35 am",
       "date": "2026-12-08",
       "gold22k_1g": 12010,
@@ -102935,7 +102935,7 @@
       "sma200": 13652
     },
     {
-      "sno": 3,
+      "sno": 1,
       "dateRaw": "09/12/2026 9:44 am",
       "date": "2026-12-09",
       "gold22k_1g": 12010,
@@ -102951,7 +102951,7 @@
       "sma200": 13640
     },
     {
-      "sno": 4,
+      "sno": 2,
       "dateRaw": "10/12/2026 9:31 am",
       "date": "2026-12-10",
       "gold22k_1g": 12025,
@@ -102965,6 +102965,22 @@
       "sma20": 11783,
       "sma50": 12580,
       "sma200": 13629
+    },
+    {
+      "sno": 3,
+      "dateRaw": "11/12/2026 9:45 am",
+      "date": "2026-12-11",
+      "gold22k_1g": 11660,
+      "gold22k_8g": 93280,
+      "gold22k_10g": 116600,
+      "gold24k_1g": 12720,
+      "silver_1g": 170,
+      "silver_1kg": 0,
+      "change": -365,
+      "pctChange": -3.04,
+      "sma20": 11755,
+      "sma50": 12541,
+      "sma200": 13616
     }
   ]
 }
